@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safeyeatur Rahman | Machine Learning, AI &amp; Quantum Machine Learning Researcher</title>
+<meta name="description" content="Computer Science undergraduate at BRAC University and researcher in machine learning, AI and quantum machine learning. ICAIF 2026 reviewer. Seeking AI/ML internships.">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f5f7fb; --ink:#1b2333; --muted:#5b6578;
+    --line:#e3e8f0; --accent:#2457d6; --accent-soft:#e8eefc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav ul a{color:var(--muted);font-size:.92rem;font-weight:500}
+  nav ul a:hover{color:var(--accent);text-decoration:none}
+
+  /* hero */
+  .hero{padding:84px 0 72px;text-align:center;background:linear-gradient(180deg,var(--soft),var(--bg))}
+  .avatar{width:160px;height:160px;border-radius:50%;margin:0 auto 22px;display:block;object-fit:cover;object-position:50% 6%;
+    background:linear-gradient(160deg,#dbe6ff,#f1f5ff);border:4px solid #fff;box-shadow:0 4px 18px rgba(36,87,214,.25)}
+  .cert{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+  .cert img{width:100%;border-radius:8px;border:1px solid var(--line)}
+  .cert h3{margin-bottom:6px}
+  .hero h1{font-size:2.5rem;line-height:1.2;margin-bottom:10px}
+  .hero .role{font-size:1.2rem;color:var(--accent);font-weight:600;margin-bottom:14px}
+  .hero p.lead{max-width:640px;margin:0 auto 28px;color:var(--muted)}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1.5px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{color:var(--accent);background:#fff}
+  .btn:hover{text-decoration:none;opacity:.9}
+
+  /* sections */
+  section{padding:64px 0}
+  section.alt{background:var(--soft)}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:30px}
+  .bar{width:44px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:22px}
+
+  /* cards */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:22px}
+  .card h3{font-size:1.15rem;line-height:1.4;margin-bottom:8px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin:0 6px 10px 0}
+  .tag.status{background:#e8f6ee;color:#1d7a46}
+  .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+  .card dl{display:grid;grid-template-columns:110px 1fr;gap:6px 16px;margin:14px 0}
+  .card dt{font-weight:600;font-size:.9rem}
+  .card dd{color:var(--muted);font-size:.95rem}
+  .links a{margin-right:16px;font-weight:600;font-size:.92rem}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .grid .card{margin:0}
+  .grid .card h3{font-size:1.02rem}
+  .grid .card p{color:var(--muted);font-size:.94rem}
+
+  /* timeline */
+  .item{padding:0 0 22px 22px;border-left:2px solid var(--line);position:relative}
+  .item:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .item h3{font-size:1.05rem}
+  .item .meta{margin-bottom:4px}
+  .item p{color:var(--muted);font-size:.95rem}
+
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skills span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:.93rem;font-weight:500}
+  .skill-group{margin-bottom:22px}
+  .skill-group h3{font-size:.95rem;color:var(--muted);margin-bottom:10px;font-weight:600}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .contact{text-align:center}
+  .contact .btns{margin-top:20px}
+  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+
+  @media(max-width:720px){
+    .two{grid-template-columns:1fr;gap:10px}
+    .hero h1{font-size:2rem}
+    nav ul{gap:10px;flex-wrap:nowrap}
+    nav ul a{font-size:.74rem}
+    .brand{display:none}
+    nav{justify-content:center}
+    .card dl{grid-template-columns:1fr}
+    .cert{grid-template-columns:1fr}
+    .cert img{max-width:320px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">Safeyeatur Rahman</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <img class="avatar" src="assets/portrait.png" alt="Portrait of Safeyeatur Rahman">
+    <h1>Safeyeatur Rahman</h1>
+    <div class="role">Machine Learning, AI &amp; Quantum Machine Learning Researcher / Enthusiast</div>
+    <p class="lead">CSE undergraduate at BRAC University working on medical-imaging deep learning and hybrid quantum-classical models. Peer reviewer at ACM ICAIF 2026. Looking for an AI/ML internship to apply research skills in industry.</p>
+    <div class="btns">
+      <a class="btn primary" href="#research">View my research</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2><div class="bar"></div>
+    <p>I am a final-year Computer Science and Engineering student at BRAC University, Dhaka. My research interests are Artificial Intelligence, Machine Learning and Quantum Machine Learning, with a focus on hybrid quantum-classical optimization.</p>
+    <p style="margin-top:12px">I have one accepted and presented paper on MRI-based disease classification, and a second paper under review that compares classical, quantum and hybrid models for anti-money-laundering detection. I also served as a reviewer for the 7th ACM International Conference on AI in Finance (ICAIF 2026). Beyond research, I have built robots with the BRAC University robotics community, competed in three national competitions, and taught science and mathematics to underprivileged students. I am now seeking internships to gain hands-on industry experience in AI and machine learning.</p>
+  </div>
+</section>
+
+<section class="alt" id="research">
+  <div class="wrap">
+    <h2>Research &amp; Publications</h2><div class="bar"></div>
+
+    <article class="card">
+      <span class="tag status">Accepted &amp; presented</span><span class="tag">Medical imaging</span><span class="tag">Deep learning</span>
+      <h3>TriFusion-ResViTNet: A Hybrid Feature-Level Fusion Framework for MRI-Based Rare Neurological Disease Classification</h3>
+      <div class="meta">IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON) 2026 &middot; to appear in IEEE Xplore</div>
+      <dl>
+        <dt>Problem</dt><dd>Classifying rare neurological diseases from MRI scans, where differences between classes are subtle and labelled data is limited.</dd>
+        <dt>Approach</dt><dd>A hybrid fusion framework combining ResNet50 spatial features, Vision Transformer contextual modelling and radiomics-inspired texture-frequency descriptors in one architecture.</dd>
+        <dt>Data</dt><dd>1,400 quality-controlled, balanced MRI images across five rare neurological disease classes, plus external validation on unseen MRI samples.</dd>
+        <dt>Results</dt><dd><strong>97.9% accuracy, F1-score 0.977, ROC-AUC 0.992</strong>, outperforming baseline models and ablation variants.</dd>
+        <dt>Explainability</dt><dd>Grad-CAM heatmaps, edge detection, contour analysis and feature-map visualisation; statistical validation with Cohen's Kappa, McNemar's test and confidence intervals.</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <span class="tag status" style="background:#fff4e0;color:#a15c00">Under review</span><span class="tag">Quantum ML</span><span class="tag">Finance</span>
+      <h3>A Comparative Study on Classical, Quantum, and Hybrid Machine Learning for Anti-Money Laundering Detection</h3>
+      <div class="meta">7th ACM International Conference on AI in Finance (ICAIF 2026) &middot; B.Sc. thesis, BRAC University<br>Safeyeatur Rahman, Mehedi Hasan Fahim, Ipshita Bonhi Upoma</div>
+      <dl>
+        <dt>Problem</dt><dd>Money-laundering transactions are very rare, so anti-money-laundering (AML) detection is a highly imbalanced problem. The study asks where quantum and hybrid models stand against classical ones.</dd>
+        <dt>Approach</dt><dd>Classical models (Logistic Regression, SVM, MLP, Random Forest, HistGradientBoosting), quantum models (Quantum Kernel SVC, Variational Quantum Classifier), transformer baselines, and a two-stage hybrid of Isolation Forest followed by a quantum classifier.</dd>
+        <dt>Data</dt><dd>IBM Anti-Money Laundering transaction dataset, with temporal train/validation/test splits.</dd>
+        <dt>Findings</dt><dd>Classical models remain the most practical for large-scale AML. The hybrid Isolation Forest + QSVC was the strongest within the proposed two-stage setting. Selected pipelines were also run on real IBM Quantum hardware as feasibility evidence.</dd>
+      </dl>
+      <div class="links"><a href="assets/AML-Classical-Quantum-Hybrid-ML.pdf" target="_blank" rel="noopener">Read the paper (PDF) &rarr;</a></div>
+    </article>
+
+    <article class="card cert">
+      <a href="assets/icaif-2026-reviewer-certificate.jpg" target="_blank" rel="noopener"><img src="assets/icaif-2026-reviewer-certificate.jpg" alt="ICAIF 2026 reviewer certificate of appreciation"></a>
+      <div>
+        <span class="tag status">Peer review</span>
+        <h3>Reviewer, 7th ACM International Conference on AI in Finance (ICAIF 2026)</h3>
+        <div class="meta">14&ndash;17 November 2026 &middot; Bocconi University, Milan</div>
+        <p style="color:var(--muted);font-size:.95rem">Received a Certificate of Appreciation from the General Chair for service as a reviewer.</p>
+        <div class="links" style="margin-top:12px"><a href="assets/icaif-2026-reviewer-certificate.jpg" target="_blank" rel="noopener">View certificate &rarr;</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2><div class="bar"></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Duburi, Bangladesh's first underwater robot</h3>
+        <div class="meta">Team member &middot; Control &amp; Communication, BRAC University</div>
+        <p>Member of the Control &amp; Communication department on the university's underwater robot team.</p>
+      </div>
+      <div class="card">
+        <h3>Soccer Bot</h3>
+        <div class="meta">Robotics competition</div>
+        <p>Robot built for a soccer-style robotics competition.</p>
+      </div>
+      <div class="card">
+        <h3>Line Following Robot</h3>
+        <div class="meta">Robotics competition &middot; 3 national competitions</div>
+        <p>An advanced multifunctional line-following robot that can be calibrated for any kind of line and can also handle obstacles. Competed with it in three national competitions.</p>
+      </div>
+      <div class="card">
+        <h3>Garbage Collecting Robot</h3>
+        <div class="meta">Robotics competition</div>
+        <p>A robot that picks up objects with its gripper (pincher), drags them to the back and places them in a basket attached to the robot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experience">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Education</h2><div class="bar"></div>
+        <div class="item">
+          <h3>B.Sc. in Computer Science and Engineering</h3>
+          <div class="meta">BRAC University, Dhaka &middot; Expected graduation January 2027</div>
+          <p>Thesis: classical, quantum and hybrid machine learning for anti-money-laundering detection.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Experience &amp; Leadership</h2><div class="bar"></div>
+        <div class="item">
+          <h3>Instructor, BRAC ORKO Program</h3>
+          <div class="meta">Science and Mathematics</div>
+          <p>Taught science and mathematics to underprivileged students.</p>
+        </div>
+        <div class="item">
+          <h3>Secretary, Human Resources Department</h3>
+          <div class="meta">Robotics Club, BRAC University</div>
+        </div>
+        <div class="item">
+          <h3>Scout Member</h3>
+          <div class="meta">KAFCO School &amp; College</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2><div class="bar"></div>
+    <div class="skill-group"><h3>Programming &amp; Machine Learning</h3>
+      <div class="skills"><span>Python</span><span>PyTorch</span><span>TensorFlow</span></div></div>
+    <div class="skill-group"><h3>Quantum Computing</h3>
+      <div class="skills"><span>Qiskit</span><span>Hybrid quantum-classical models</span></div></div>
+    <div class="skill-group"><h3>Other</h3>
+      <div class="skills"><span>Arduino programming</span><span>Robotics</span></div></div>
+  </div>
+</section>
+
+<section class="alt contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2><div class="bar" style="margin:0 auto 22px"></div>
+    <p>I am open to AI / machine learning internships and research collaborations.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:srsaman16653@gmail.com">srsaman16653@gmail.com</a>
+      <a class="btn ghost" href="tel:+8801716074121">+880 1716-074121</a>
+      <!-- TODO: add LinkedIn and Google Scholar / ORCID buttons -->
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">Dhaka, Bangladesh</p>
+  </div>
+</section>
+</main>
+
+<footer>&copy; 2026 Safeyeatur Rahman</footer>
+</body>
+</html>
