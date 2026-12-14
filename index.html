@@ -7,101 +7,178 @@
 <meta name="description" content="Computer Science undergraduate at BRAC University and researcher in machine learning, AI and quantum machine learning. ICAIF 2026 reviewer. Seeking AI/ML internships.">
 <style>
   :root{
-    --bg:#ffffff; --soft:#f5f7fb; --ink:#1b2333; --muted:#5b6578;
-    --line:#e3e8f0; --accent:#2457d6; --accent-soft:#e8eefc;
+    --ink:#0b1220; --muted:#4b5668; --bg:#f4f6fb;
+    --navy:#0b1b3a; --blue-d:#1e3a8a; --blue:#2563eb; --blue-l:#93c5fd;
+    --grad:linear-gradient(110deg,#0b1b3a,#1e3a8a 50%,#2563eb);
+    --glass:rgba(255,255,255,.46); --glass-strong:rgba(255,255,255,.62); --glass-line:rgba(255,255,255,.8);
+    --shadow:0 12px 44px rgba(30,64,175,.14);
+    --ease:cubic-bezier(.22,.8,.24,1);
+    --sy:0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:72px}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  html{scroll-padding-top:76px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+  a{color:#1d4ed8;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;position:relative}
 
-  /* nav */
-  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{font-weight:700;color:var(--ink)}
-  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
-  nav ul a{color:var(--muted);font-size:.92rem;font-weight:500}
-  nav ul a:hover{color:var(--accent);text-decoration:none}
+  /* fixed colour orbs behind everything: they make the glass look frosted, and drift with scroll */
+  .orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;transform:translate3d(0,calc(var(--sy) * -.06px),0)}
+  .orbs span{position:absolute;border-radius:50%;filter:blur(80px);animation:float 18s ease-in-out infinite}
+  .o1{width:460px;height:460px;background:#3b82f6;opacity:.30;top:-8%;left:-9%}
+  .o2{width:420px;height:420px;background:#1e3a8a;opacity:.26;top:34%;right:-10%;animation-delay:-6s}
+  .o3{width:380px;height:380px;background:#60a5fa;opacity:.24;bottom:-6%;left:30%;animation-delay:-11s}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(46px,-52px,0) scale(1.14)}}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:40}
+
+  /* nav with a sliding pill */
+  header{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.28);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.35);transition:background .5s var(--ease),box-shadow .5s var(--ease),border-color .5s}
+  header.scrolled{background:rgba(255,255,255,.66);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 6px 30px rgba(11,27,58,.10);border-color:rgba(255,255,255,.7)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;color:var(--ink);letter-spacing:.2px}
+  .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{position:relative;display:flex;gap:2px;list-style:none}
+  nav ul a{position:relative;z-index:1;display:block;padding:8px 14px;border-radius:99px;color:var(--muted);font-size:.9rem;font-weight:600;transition:color .35s var(--ease)}
+  nav ul a:hover{color:var(--blue-d)}
+  nav ul a.active{color:#fff}
+  .pill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--grad);box-shadow:0 8px 20px rgba(30,64,175,.35);opacity:0;transition:transform .6s var(--ease),width .6s var(--ease),opacity .4s}
 
   /* hero */
-  .hero{padding:84px 0 72px;text-align:center;background:linear-gradient(180deg,var(--soft),var(--bg))}
-  .avatar{width:160px;height:160px;border-radius:50%;margin:0 auto 22px;display:block;object-fit:cover;object-position:50% 6%;
-    background:linear-gradient(160deg,#dbe6ff,#f1f5ff);border:4px solid #fff;box-shadow:0 4px 18px rgba(36,87,214,.25)}
-  .cert{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
-  .cert img{width:100%;border-radius:8px;border:1px solid var(--line)}
-  .cert h3{margin-bottom:6px}
-  .hero h1{font-size:2.5rem;line-height:1.2;margin-bottom:10px}
-  .hero .role{font-size:1.2rem;color:var(--accent);font-weight:600;margin-bottom:14px}
-  .hero p.lead{max-width:640px;margin:0 auto 28px;color:var(--muted)}
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1.5px solid var(--accent)}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.ghost{color:var(--accent);background:#fff}
-  .btn:hover{text-decoration:none;opacity:.9}
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 90px;text-align:center}
+  .hero .wrap{will-change:transform,opacity}
+  .avatar-wrap{position:relative;width:176px;height:176px;margin:0 auto 26px}
+  .avatar-wrap:before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,#0b1b3a,#2563eb,#93c5fd,#1e3a8a,#0b1b3a);animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 6%;border:5px solid #fff;background:linear-gradient(160deg,#dbe6ff,#eef2fb)}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12;font-weight:800;margin-bottom:12px}
+  .grad-text{background:linear-gradient(110deg,#0b1b3a,#1e3a8a,#2563eb,#0b1b3a);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+  @keyframes shine{to{background-position:250% center}}
+  .hero .role{font-size:clamp(1.02rem,2.4vw,1.28rem);font-weight:700;color:var(--blue-d);margin-bottom:16px}
+  .hero p.lead{max-width:660px;margin:0 auto 30px;color:var(--muted);font-size:1.05rem}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{position:relative;display:inline-block;padding:13px 28px;border-radius:99px;font-weight:700;font-size:.95rem;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .btn.primary{color:#fff;background:var(--grad);box-shadow:0 10px 26px rgba(30,64,175,.38)}
+  .btn.primary:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s var(--ease)}
+  .btn.primary:hover:after{left:130%}
+  .btn.ghost{color:var(--blue-d);background:var(--glass-strong);border:1.5px solid rgba(30,64,175,.3);backdrop-filter:blur(10px)}
+  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 38px rgba(30,64,175,.38)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(30,64,175,.4);border-radius:14px;transition:opacity .4s}
+  .scroll-hint:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue-d);animation:wheel 1.8s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-  /* sections */
-  section{padding:64px 0}
-  section.alt{background:var(--soft)}
-  h2{font-size:1.6rem;margin-bottom:6px}
-  .sub{color:var(--muted);margin-bottom:30px}
-  .bar{width:44px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:22px}
+  /* sections + animated wave dividers */
+  section{position:relative;padding:96px 0}
+  .tint{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(226,233,247,.55))}
+  .wave{position:absolute;left:0;right:0;top:-1px;height:56px;line-height:0;pointer-events:none;overflow:hidden}
+  .wave svg{width:112%;margin-left:-6%;height:100%;display:block;animation:wavy 11s ease-in-out infinite alternate}
+  @keyframes wavy{to{transform:translateX(5%)}}
+  h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;margin-bottom:8px}
+  .bar{width:56px;height:5px;background:var(--grad);border-radius:3px;margin-bottom:26px;position:relative;overflow:hidden;transform-origin:left;transition:transform 1s var(--ease) .15s}
+  .bar:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:sweep 2.8s ease-in-out infinite}
+  @keyframes sweep{to{transform:translateX(100%)}}
+  .contact .bar{transform-origin:center}
 
-  /* cards */
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:22px}
+  /* glass cards */
+  .card{position:relative;background:var(--glass);border:1px solid var(--glass-line);border-radius:22px;padding:30px;margin-bottom:28px;
+    backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:var(--shadow);
+    transition:transform .35s var(--ease),box-shadow .5s var(--ease),opacity .9s var(--ease),filter .9s var(--ease),background .5s}
+  .card:before{content:"";position:absolute;inset:0;border-radius:22px;padding:1.5px;background:var(--grad);opacity:0;transition:opacity .5s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .card:after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .5s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 60%)}
+  .card:hover{--ty:-6px;box-shadow:0 26px 60px rgba(30,64,175,.24);background:var(--glass-strong)}
+  .card:hover:before,.card:hover:after{opacity:1}
   .card h3{font-size:1.15rem;line-height:1.4;margin-bottom:8px}
-  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin:0 6px 10px 0}
-  .tag.status{background:#e8f6ee;color:#1d7a46}
+  .tag{display:inline-block;font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(37,99,235,.12);color:var(--blue-d);margin:0 6px 10px 0}
+  .tag.status{background:rgba(11,27,58,.10);color:var(--navy)}
+  .tag.warn{background:rgba(71,85,105,.14);color:#334155}
   .meta{color:var(--muted);font-size:.92rem;margin-bottom:12px}
-  .card dl{display:grid;grid-template-columns:110px 1fr;gap:6px 16px;margin:14px 0}
-  .card dt{font-weight:600;font-size:.9rem}
+  .card dl{display:grid;grid-template-columns:116px 1fr;gap:8px 18px;margin:16px 0}
+  .card dt{font-weight:700;font-size:.9rem}
   .card dd{color:var(--muted);font-size:.95rem}
-  .links a{margin-right:16px;font-weight:600;font-size:.92rem}
+  .links a{display:inline-block;margin-right:16px;font-weight:700;font-size:.92rem;transition:transform .35s var(--ease)}
+  .links a:hover{transform:translateX(5px)}
 
-  /* grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  /* stat chips */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 6px}
+  .stat{padding:14px 12px;border-radius:14px;text-align:center;background:linear-gradient(135deg,rgba(30,64,175,.10),rgba(11,27,58,.06));border:1px solid rgba(30,64,175,.2)}
+  .stat b{display:block;font-size:1.55rem;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat small{color:var(--muted);font-weight:600;font-size:.78rem}
+
+  /* certificate */
+  .cert{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center}
+  .cert img{width:100%;border-radius:12px;box-shadow:0 12px 30px rgba(11,18,32,.25);transition:transform .6s var(--ease)}
+  .cert:hover img{transform:scale(1.05) rotate(-1.2deg)}
+
+  /* projects: big bullet points, no images */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
   .grid .card{margin:0}
-  .grid .card h3{font-size:1.02rem}
-  .grid .card p{color:var(--muted);font-size:.94rem}
+  .grid .card h3{font-size:1.1rem;margin-bottom:4px}
+  .kicker{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .pts{list-style:none;margin-top:14px}
+  .pts li{position:relative;padding:0 0 0 34px;margin-bottom:11px;font-size:.98rem;color:var(--ink);line-height:1.5}
+  .pts li:before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px rgba(37,99,235,.15);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+  .card:hover .pts li:before{box-shadow:0 0 0 7px rgba(37,99,235,.2);transform:scale(1.08)}
 
   /* timeline */
-  .item{padding:0 0 22px 22px;border-left:2px solid var(--line);position:relative}
-  .item:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .item{padding:0 0 26px 28px;border-left:2px solid rgba(30,64,175,.28);position:relative}
+  .item:before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(30,64,175,.16)}
   .item h3{font-size:1.05rem}
   .item .meta{margin-bottom:4px}
   .item p{color:var(--muted);font-size:.95rem}
 
-  .skills{display:flex;flex-wrap:wrap;gap:10px}
-  .skills span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:.93rem;font-weight:500}
-  .skill-group{margin-bottom:22px}
-  .skill-group h3{font-size:.95rem;color:var(--muted);margin-bottom:10px;font-weight:600}
+  /* skills: frosted chips */
+  .skills{display:flex;flex-wrap:wrap;gap:12px}
+  .skills span{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-radius:99px;padding:9px 20px;font-size:.92rem;font-weight:600;box-shadow:0 6px 18px rgba(30,64,175,.10);transition:transform .4s var(--ease),background .4s,color .4s,box-shadow .4s}
+  .skills span:hover{transform:translateY(-4px) scale(1.04);background:var(--grad);color:#fff;box-shadow:0 14px 28px rgba(30,64,175,.3)}
+  .skills span:not(.in){opacity:0}
+  .skills span.in{animation:pop .8s var(--ease) backwards;animation-delay:var(--d,0s)}
+  @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.85);filter:blur(4px)}}
+  .skill-group{margin-bottom:26px}
+  .skill-group h3{font-size:.9rem;color:var(--muted);margin-bottom:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
   .contact{text-align:center}
-  .contact .btns{margin-top:20px}
-  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+  .contact .btns{margin-top:22px}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.88rem}
 
-  @media(max-width:720px){
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .reveal.left{transform:translateX(-60px)}
+  .reveal.right{transform:translateX(60px)}
+  .reveal.left.in,.reveal.right.in{transform:none}
+  .bar.reveal{transform:scaleX(0);opacity:1;filter:none}
+  .bar.reveal.in{transform:scaleX(1)}
+  /* cards: tilt + lift after reveal */
+  .card.reveal.in{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition-delay:0s}
+
+  @media(max-width:760px){
     .two{grid-template-columns:1fr;gap:10px}
-    .hero h1{font-size:2rem}
-    nav ul{gap:10px;flex-wrap:nowrap}
-    nav ul a{font-size:.74rem}
-    .brand{display:none}
-    nav{justify-content:center}
-    .card dl{grid-template-columns:1fr}
-    .cert{grid-template-columns:1fr}
-    .cert img{max-width:320px}
+    .cert{grid-template-columns:1fr}.cert img{max-width:340px}
+    .card dl{grid-template-columns:1fr;gap:2px}.card dt{margin-top:8px}
+    .brand{display:none}nav{justify-content:center}
+    nav ul{gap:0}nav ul a{padding:7px 8px;font-size:.72rem}
+    section{padding:72px 0}
+    .reveal.left,.reveal.right{transform:translateY(46px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation:none!important;transition:none!important}
+    .reveal,.skills span:not(.in){opacity:1;transform:none;filter:none}
   }
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="orbs" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
 
-<header>
+<header id="top">
   <div class="wrap">
     <nav>
-      <a class="brand" href="#home">Safeyeatur Rahman</a>
-      <ul>
+      <a class="brand" href="#home">Safeyeatur <span>Rahman</span></a>
+      <ul id="menu">
+        <span class="pill" id="pill"></span>
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -115,45 +192,53 @@
 
 <main>
 <section class="hero" id="home">
-  <div class="wrap">
-    <img class="avatar" src="portrait.png" alt="Portrait of Safeyeatur Rahman">
-    <h1>Safeyeatur Rahman</h1>
-    <div class="role">Machine Learning, AI &amp; Quantum Machine Learning Researcher / Enthusiast</div>
-    <p class="lead">CSE undergraduate at BRAC University working on medical-imaging deep learning and hybrid quantum-classical models. Peer reviewer at ACM ICAIF 2026. Looking for an AI/ML internship to apply research skills in industry.</p>
-    <div class="btns">
+  <div class="wrap" id="heroWrap">
+    <div class="avatar-wrap reveal"><img class="avatar" src="portrait.png" alt="Portrait of Safeyeatur Rahman"></div>
+    <h1 class="reveal" style="--d:.12s"><span class="grad-text">Safeyeatur Rahman</span></h1>
+    <div class="role reveal" style="--d:.24s">Machine Learning, AI &amp; Quantum Machine Learning Researcher / Enthusiast</div>
+    <p class="lead reveal" style="--d:.36s">CSE undergraduate at BRAC University working on medical-imaging deep learning and hybrid quantum-classical models. Peer reviewer at ACM ICAIF 2026. Looking for an AI/ML internship to apply research skills in industry.</p>
+    <div class="btns reveal" style="--d:.48s">
       <a class="btn primary" href="#research">View my research</a>
       <a class="btn ghost" href="#contact">Contact me</a>
     </div>
   </div>
+  <div class="scroll-hint" id="hint" aria-hidden="true"></div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <h2>About</h2><div class="bar"></div>
-    <p>I am a final-year Computer Science and Engineering student at BRAC University, Dhaka. My research interests are Artificial Intelligence, Machine Learning and Quantum Machine Learning, with a focus on hybrid quantum-classical optimization.</p>
-    <p style="margin-top:12px">I have one accepted and presented paper on MRI-based disease classification, and a second paper under review that compares classical, quantum and hybrid models for anti-money-laundering detection. I also served as a reviewer for the 7th ACM International Conference on AI in Finance (ICAIF 2026). Beyond research, I have built robots with the BRAC University robotics community, competed in three national competitions, and taught science and mathematics to underprivileged students. I am now seeking internships to gain hands-on industry experience in AI and machine learning.</p>
+    <h2 class="reveal left">About</h2><div class="bar reveal"></div>
+    <p class="reveal" style="--d:.1s">I am a final-year Computer Science and Engineering student at BRAC University, Dhaka. My research interests are Artificial Intelligence, Machine Learning and Quantum Machine Learning, with a focus on hybrid quantum-classical optimization.</p>
+    <p class="reveal" style="margin-top:14px;--d:.22s">I have one accepted and presented paper on MRI-based disease classification, and a second paper under review that compares classical, quantum and hybrid models for anti-money-laundering detection. I also served as a reviewer for the 7th ACM International Conference on AI in Finance (ICAIF 2026). Beyond research, I have built robots with the BRAC University robotics community, competed in three national competitions, and taught science and mathematics to underprivileged students. I am now seeking internships to gain hands-on industry experience in AI and machine learning.</p>
   </div>
 </section>
 
-<section class="alt" id="research">
+<section class="tint" id="research">
+  <div class="wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,54 C240,0 480,54 720,27 C960,0 1200,54 1440,12 L1440,0 L0,0 Z" fill="#f4f6fb"/></svg></div>
   <div class="wrap">
-    <h2>Research &amp; Publications</h2><div class="bar"></div>
+    <h2 class="reveal left">Research &amp; Publications</h2><div class="bar reveal"></div>
 
-    <article class="card">
+    <article class="card reveal" data-tilt>
       <span class="tag status">Accepted &amp; presented</span><span class="tag">Medical imaging</span><span class="tag">Deep learning</span>
       <h3>TriFusion-ResViTNet: A Hybrid Feature-Level Fusion Framework for MRI-Based Rare Neurological Disease Classification</h3>
       <div class="meta">IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON) 2026 &middot; to appear in IEEE Xplore</div>
+      <div class="stats">
+        <div class="stat"><b><span class="count" data-to="97.9" data-dec="1">97.9</span>%</b><small>Accuracy</small></div>
+        <div class="stat"><b><span class="count" data-to="0.977" data-dec="3">0.977</span></b><small>F1-score</small></div>
+        <div class="stat"><b><span class="count" data-to="0.992" data-dec="3">0.992</span></b><small>ROC-AUC</small></div>
+        <div class="stat"><b><span class="count" data-to="1400" data-dec="0">1,400</span></b><small>MRI images</small></div>
+      </div>
       <dl>
         <dt>Problem</dt><dd>Classifying rare neurological diseases from MRI scans, where differences between classes are subtle and labelled data is limited.</dd>
         <dt>Approach</dt><dd>A hybrid fusion framework combining ResNet50 spatial features, Vision Transformer contextual modelling and radiomics-inspired texture-frequency descriptors in one architecture.</dd>
         <dt>Data</dt><dd>1,400 quality-controlled, balanced MRI images across five rare neurological disease classes, plus external validation on unseen MRI samples.</dd>
-        <dt>Results</dt><dd><strong>97.9% accuracy, F1-score 0.977, ROC-AUC 0.992</strong>, outperforming baseline models and ablation variants.</dd>
+        <dt>Results</dt><dd>Outperformed baseline models and ablation variants.</dd>
         <dt>Explainability</dt><dd>Grad-CAM heatmaps, edge detection, contour analysis and feature-map visualisation; statistical validation with Cohen's Kappa, McNemar's test and confidence intervals.</dd>
       </dl>
     </article>
 
-    <article class="card">
-      <span class="tag status" style="background:#fff4e0;color:#a15c00">Under review</span><span class="tag">Quantum ML</span><span class="tag">Finance</span>
+    <article class="card reveal" data-tilt>
+      <span class="tag warn">Under review</span><span class="tag">Quantum ML</span><span class="tag">Finance</span>
       <h3>A Comparative Study on Classical, Quantum, and Hybrid Machine Learning for Anti-Money Laundering Detection</h3>
       <div class="meta">7th ACM International Conference on AI in Finance (ICAIF 2026) &middot; B.Sc. thesis, BRAC University<br>Safeyeatur Rahman, Mehedi Hasan Fahim, Ipshita Bonhi Upoma</div>
       <dl>
@@ -165,7 +250,7 @@
       <div class="links"><a href="AML-Classical-Quantum-Hybrid-ML.pdf" target="_blank" rel="noopener">Read the paper (PDF) &rarr;</a></div>
     </article>
 
-    <article class="card cert">
+    <article class="card cert reveal" data-tilt>
       <a href="icaif-2026-reviewer-certificate.jpg" target="_blank" rel="noopener"><img src="icaif-2026-reviewer-certificate.jpg" alt="ICAIF 2026 reviewer certificate of appreciation"></a>
       <div>
         <span class="tag status">Peer review</span>
@@ -179,56 +264,72 @@
 </section>
 
 <section id="projects">
+  <div class="wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,54 C240,0 480,54 720,27 C960,0 1200,54 1440,12 L1440,0 L0,0 Z" fill="#e9eef8"/></svg></div>
   <div class="wrap">
-    <h2>Projects</h2><div class="bar"></div>
+    <h2 class="reveal left">Projects</h2><div class="bar reveal"></div>
     <div class="grid">
-      <div class="card">
+      <div class="card reveal" data-tilt>
+        <div class="kicker">Underwater robotics</div>
         <h3>Duburi, Bangladesh's first underwater robot</h3>
-        <div class="meta">Team member &middot; Control &amp; Communication, BRAC University</div>
-        <p>Member of the Control &amp; Communication department on the university's underwater robot team.</p>
+        <ul class="pts">
+          <li>Team member, Control &amp; Communication department</li>
+          <li>BRAC University underwater robot team</li>
+        </ul>
       </div>
-      <div class="card">
+      <div class="card reveal" data-tilt>
+        <div class="kicker">Robotics competition</div>
         <h3>Soccer Bot</h3>
-        <div class="meta">Robotics competition</div>
-        <p>Robot built for a soccer-style robotics competition.</p>
+        <ul class="pts">
+          <li>Robot built for a soccer-style robotics competition</li>
+        </ul>
       </div>
-      <div class="card">
+      <div class="card reveal" data-tilt>
+        <div class="kicker">3 national competitions</div>
         <h3>Line Following Robot</h3>
-        <div class="meta">Robotics competition &middot; 3 national competitions</div>
-        <p>An advanced multifunctional line-following robot that can be calibrated for any kind of line and can also handle obstacles. Competed with it in three national competitions.</p>
+        <ul class="pts">
+          <li>Advanced, multifunctional design</li>
+          <li>Can be calibrated for any kind of line</li>
+          <li>Can also handle obstacles</li>
+          <li>Competed in three national competitions</li>
+        </ul>
       </div>
-      <div class="card">
+      <div class="card reveal" data-tilt>
+        <div class="kicker">Robotics competition</div>
         <h3>Garbage Collecting Robot</h3>
-        <div class="meta">Robotics competition</div>
-        <p>A robot that picks up objects with its gripper (pincher), drags them to the back and places them in a basket attached to the robot.</p>
+        <ul class="pts">
+          <li>Picks up objects with its gripper (pincher)</li>
+          <li>Drags them to the back of the robot</li>
+          <li>Places them in an attached basket</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="experience">
+<section class="tint" id="experience">
+  <div class="wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,54 C240,0 480,54 720,27 C960,0 1200,54 1440,12 L1440,0 L0,0 Z" fill="#f4f6fb"/></svg></div>
   <div class="wrap">
     <div class="two">
       <div>
-        <h2>Education</h2><div class="bar"></div>
-        <div class="item">
+        <h2 class="reveal left">Education</h2><div class="bar reveal"></div>
+        <div class="item reveal left" style="--d:.1s">
           <h3>B.Sc. in Computer Science and Engineering</h3>
           <div class="meta">BRAC University, Dhaka &middot; Expected graduation January 2027</div>
           <p>Thesis: classical, quantum and hybrid machine learning for anti-money-laundering detection.</p>
         </div>
       </div>
       <div>
-        <h2>Experience &amp; Leadership</h2><div class="bar"></div>
-        <div class="item">
+        <h2 class="reveal right">Experience &amp; Leadership</h2><div class="bar reveal"></div>
+        <div class="item reveal right" style="--d:.1s">
           <h3>Instructor, BRAC ORKO Program</h3>
           <div class="meta">Science and Mathematics</div>
           <p>Taught science and mathematics to underprivileged students.</p>
         </div>
-        <div class="item">
+        <div class="item reveal right" style="--d:.22s">
           <h3>Secretary, Human Resources Department</h3>
           <div class="meta">Robotics Club, BRAC University</div>
         </div>
-        <div class="item">
+        <div class="item reveal right" style="--d:.34s">
           <h3>Scout Member</h3>
           <div class="meta">KAFCO School &amp; College</div>
         </div>
@@ -238,31 +339,156 @@
 </section>
 
 <section id="skills">
+  <div class="wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,54 C240,0 480,54 720,27 C960,0 1200,54 1440,12 L1440,0 L0,0 Z" fill="#e9eef8"/></svg></div>
   <div class="wrap">
-    <h2>Skills</h2><div class="bar"></div>
-    <div class="skill-group"><h3>Programming &amp; Machine Learning</h3>
+    <h2 class="reveal left">Skills</h2><div class="bar reveal"></div>
+    <div class="skill-group reveal"><h3>Programming &amp; Machine Learning</h3>
       <div class="skills"><span>Python</span><span>PyTorch</span><span>TensorFlow</span></div></div>
-    <div class="skill-group"><h3>Quantum Computing</h3>
+    <div class="skill-group reveal" style="--d:.1s"><h3>Quantum Computing</h3>
       <div class="skills"><span>Qiskit</span><span>Hybrid quantum-classical models</span></div></div>
-    <div class="skill-group"><h3>Other</h3>
+    <div class="skill-group reveal" style="--d:.2s"><h3>Other</h3>
       <div class="skills"><span>Arduino programming</span><span>Robotics</span></div></div>
   </div>
 </section>
 
-<section class="alt contact" id="contact">
+<section class="tint contact" id="contact">
+  <div class="wave"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path d="M0,54 C240,0 480,54 720,27 C960,0 1200,54 1440,12 L1440,0 L0,0 Z" fill="#f4f6fb"/></svg></div>
   <div class="wrap">
-    <h2>Get in touch</h2><div class="bar" style="margin:0 auto 22px"></div>
-    <p>I am open to AI / machine learning internships and research collaborations.</p>
-    <div class="btns">
+    <h2 class="reveal">Get in touch</h2><div class="bar reveal" style="margin:0 auto 24px"></div>
+    <p class="reveal" style="--d:.1s">I am open to AI / machine learning internships and research collaborations.</p>
+    <div class="btns reveal" style="--d:.22s">
       <a class="btn primary" href="mailto:srsaman16653@gmail.com">srsaman16653@gmail.com</a>
       <a class="btn ghost" href="tel:+8801716074121">+880 1716-074121</a>
       <!-- TODO: add LinkedIn and Google Scholar / ORCID buttons -->
     </div>
-    <p style="margin-top:18px;color:var(--muted)">Dhaka, Bangladesh</p>
+    <p class="reveal" style="margin-top:20px;color:var(--muted);--d:.34s">Dhaka, Bangladesh</p>
   </div>
 </section>
 </main>
 
 <footer>&copy; 2026 Safeyeatur Rahman</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  var header=document.getElementById('top'), bar=document.getElementById('progress');
+  var heroWrap=document.getElementById('heroWrap'), hint=document.getElementById('hint');
+  var links=[].slice.call(document.querySelectorAll('#menu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var pill=document.getElementById('pill'), menu=document.getElementById('menu');
+
+  /* sliding nav pill */
+  function movePill(i){
+    if(i<0){ pill.style.opacity=0; return; }
+    var a=links[i], m=menu.getBoundingClientRect(), r=a.getBoundingClientRect();
+    pill.style.width=r.width+'px';
+    pill.style.transform='translateX('+(r.left-m.left)+'px)';
+    pill.style.opacity=1;
+  }
+  var curIdx=-2;
+
+  /* one rAF-driven scroll handler: progress, header, parallax, hero fade, active section */
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var y=window.scrollY||0, h=root.scrollHeight-window.innerHeight, vh=window.innerHeight;
+    bar.style.width=(h>0?(y/h)*100:0)+'%';
+    header.classList.toggle('scrolled',y>20);
+    root.style.setProperty('--sy',y);
+    var p=Math.min(y/(vh*0.75),1);
+    if(!reduce){
+      heroWrap.style.opacity=1-p;
+      heroWrap.style.transform='translate3d(0,'+(y*0.28)+'px,0) scale('+(1-p*0.06)+')';
+      hint.style.opacity=1-Math.min(y/120,1);
+    }
+    var cur=-1, mid=y+vh*0.38;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=mid) cur=i; });
+    if(cur!==curIdx){
+      curIdx=cur;
+      links.forEach(function(a,i){ a.classList.toggle('active',i===cur); });
+      movePill(cur);
+    }
+  }
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',function(){ movePill(curIdx); req(); });
+  frame();
+
+  /* eased anchor scrolling */
+  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+  function scrollToY(target){
+    var start=window.scrollY, dist=target-start, dur=Math.min(1400,Math.max(700,Math.abs(dist)*0.6)), t0=null;
+    if(reduce){ window.scrollTo(0,target); return; }
+    function step(t){
+      if(t0===null) t0=t;
+      var p=Math.min((t-t0)/dur,1);
+      window.scrollTo(0,start+dist*ease(p));
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t) return;
+      e.preventDefault();
+      scrollToY(a.getAttribute('href')==='#home'?0:t.offsetTop-62);
+    });
+  });
+
+  /* card tilt + moving highlight */
+  if(!reduce && window.matchMedia('(hover: hover)').matches){
+    [].forEach.call(document.querySelectorAll('[data-tilt]'),function(c){
+      c.addEventListener('mousemove',function(e){
+        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--ry',((x-.5)*5)+'deg');
+        c.style.setProperty('--rx',((.5-y)*4)+'deg');
+        c.style.setProperty('--mx',(x*100)+'%');
+        c.style.setProperty('--my',(y*100)+'%');
+      });
+      c.addEventListener('mouseleave',function(){
+        c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg');
+      });
+    });
+  }
+
+  /* count-up numbers */
+  function countUp(n){
+    if(n.dataset.done) return; n.dataset.done=1;
+    if(reduce) return;
+    var to=parseFloat(n.dataset.to), dec=parseInt(n.dataset.dec||0,10), t0=null, dur=1600;
+    function step(t){
+      if(!t0) t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3), v=to*e;
+      n.textContent=dec===0?Math.round(v).toLocaleString():v.toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* stagger helpers: stats inside cards and skill chips */
+  [].forEach.call(document.querySelectorAll('.stat'),function(s,i){ s.classList.add('reveal'); s.style.setProperty('--d',(0.25+(i%4)*0.12)+'s'); });
+  [].forEach.call(document.querySelectorAll('.skills'),function(g){
+    [].forEach.call(g.children,function(s,i){ s.style.setProperty('--d',(i*0.09)+'s'); });
+  });
+
+  /* reveal on scroll */
+  function show(el){
+    el.classList.add('in');
+    [].forEach.call(el.querySelectorAll('.count'),countUp);
+    [].forEach.call(el.querySelectorAll('.skills span'),function(s){ s.classList.add('in'); });
+  }
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target);} });
+    },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else {
+    els.forEach(show);
+    [].forEach.call(document.querySelectorAll('.skills span'),function(s){ s.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
